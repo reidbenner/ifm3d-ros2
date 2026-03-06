@@ -8,18 +8,13 @@
       - CONFIDENCE_IMAGE
       - EXTRINSIC_CALIB
       - INTRINSIC_CALIB
-      - INVERSE_INTRINSIC_CALIBRATION
-      - JPEG_IMAGE
       - NORM_AMPLITUDE_IMAGE
       - RADIAL_DISTANCE_IMAGE
-      - RADIAL_DISTANCE_NOISE
-      - REFLECTIVITY
-      - RGB_INFO
       - TOF_INFO
       - XYZ
-    ip: 192.168.0.69
-    pcic_port: 50012  # port2 of the VPU
-    publish_uncompressed: true  # If true, launch will spawn a republish node to provide rgb_uncompressed image only for RGB
+    ip: 10.167.53.27
+    pcic_port: 50010  # port0 of the VPU (3D ToF)
+    publish_uncompressed: false
     tf:
       base_frame_name: "ifm_base_link"
       mounting_frame_name: "camera_mounting_link"

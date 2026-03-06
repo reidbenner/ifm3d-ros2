@@ -4,7 +4,7 @@
 #
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, EmitEvent, RegisterEventHandler, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, EmitEvent, RegisterEventHandler, OpaqueFunction, TimerAction
 from launch.conditions import IfCondition
 from launch.events import matches_action
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -168,11 +168,14 @@ def generate_launch_description():
         )
 
         # Lifecycle management: configure and activate camera node
-        configure_camera = EmitEvent(
-            event=ChangeState(
-                lifecycle_node_matcher=matches_action(camera_node),
-                transition_id=Transition.TRANSITION_CONFIGURE,
-            )
+        configure_camera = TimerAction(
+            period=1.0,
+            actions=[EmitEvent(
+                event=ChangeState(
+                    lifecycle_node_matcher=matches_action(camera_node),
+                    transition_id=Transition.TRANSITION_CONFIGURE,
+                )
+            )]
         )
 
         activate_camera = RegisterEventHandler(

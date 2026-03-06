@@ -40,3 +40,5 @@ qtcreator-*
 
 # Builds
 build*/
+install/
+log/
